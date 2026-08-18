@@ -1,0 +1,1237 @@
+{
+  "_platform": "agentbuilder",
+  "_version": 1,
+  "_exportedAt": "2026-08-06T04:23:55.256Z",
+  "_fingerprint": "YWN0aW9uOm52aWRpYXxhY3Rpb246cmVzcG9uZFRvV2ViaG9va3x3ZWJob29rOndl",
+  "nodes": [
+    {
+      "id": "webhook-1785816234874",
+      "data": {
+        "label": "Webhook Trigger",
+        "inputs": {
+          "path": "0feb1874-1b15-494b-85b7-743edbcaf9d5",
+          "method": "POST",
+          "options": {},
+          "allowedRoles": "admin, staff",
+          "jwtAlgorithm": "HS256",
+          "responseMode": "respondWithNode",
+          "roleClaimKey": "role",
+          "sessionClaim": "sub",
+          "sessionSource": "none",
+          "authentication": "none",
+          "requireRoleCheck": false
+        },
+        "toolId": "webhook",
+        "toolData": {
+          "id": "webhook",
+          "displayName": "Webhook Trigger",
+          "category": "Input /  Output",
+          "icon": "webhook",
+          "description": "Trigger workflow via webhook",
+          "inputSchemaJSON": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "The path to listen on (e.g. \"my-hook\")"
+              },
+              "method": {
+                "type": "string",
+                "enum": [
+                  "GET",
+                  "POST",
+                  "PUT",
+                  "DELETE",
+                  "PATCH",
+                  "HEAD"
+                ],
+                "default": "POST",
+                "description": "HTTP Method"
+              },
+              "responseMode": {
+                "type": "string",
+                "enum": [
+                  "onReceived",
+                  "lastNode",
+                  "respondWithNode",
+                  "streaming"
+                ],
+                "default": "lastNode",
+                "description": "When to respond"
+              },
+              "authentication": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "basicAuth",
+                  "headerAuth",
+                  "jwtAuth"
+                ],
+                "default": "none",
+                "description": "Authentication"
+              },
+              "basicAuthUser": {
+                "type": "string",
+                "description": "Username"
+              },
+              "basicAuthPassword": {
+                "type": "string",
+                "description": "Password"
+              },
+              "headerAuthName": {
+                "type": "string",
+                "description": "Name"
+              },
+              "headerAuthValue": {
+                "type": "string",
+                "description": "Value"
+              },
+              "jwtSecret": {
+                "type": "string",
+                "description": "Secret"
+              },
+              "jwtAlgorithm": {
+                "type": "string",
+                "enum": [
+                  "HS256",
+                  "HS384",
+                  "HS512"
+                ],
+                "default": "HS256",
+                "description": "Algorithm"
+              },
+              "sessionClaim": {
+                "type": "string",
+                "default": "sub",
+                "description": "JWT claim used to identify the session"
+              },
+              "requireRoleCheck": {
+                "type": "boolean",
+                "default": false,
+                "description": "Require Role Check (RBAC)"
+              },
+              "roleClaimKey": {
+                "type": "string",
+                "default": "role",
+                "description": "Role Claim Key"
+              },
+              "allowedRoles": {
+                "type": "string",
+                "default": "admin, staff",
+                "description": "Allowed Roles (comma separated)"
+              },
+              "sessionSource": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "auto",
+                  "header",
+                  "cookie",
+                  "body"
+                ],
+                "default": "none",
+                "description": "Session Source"
+              },
+              "sessionSourceName": {
+                "type": "string",
+                "description": "Session Source Name (header / cookie / body field)"
+              },
+              "options": {
+                "type": "object",
+                "properties": {
+                  "allowedOrigins": {
+                    "type": "string",
+                    "description": "Allowed Origins (CORS)"
+                  },
+                  "binaryDataFieldName": {
+                    "type": "string",
+                    "description": "Field Name for Binary Data"
+                  },
+                  "ignoreBots": {
+                    "type": "boolean",
+                    "description": "Ignore Bots"
+                  },
+                  "ipAllowlist": {
+                    "type": "string",
+                    "description": "IP(s) Allowlist"
+                  },
+                  "noResponseBody": {
+                    "type": "boolean",
+                    "description": "No Response Body"
+                  },
+                  "rawBody": {
+                    "type": "boolean",
+                    "description": "Raw Body"
+                  },
+                  "responseCode": {
+                    "type": "number",
+                    "description": "Response Code"
+                  },
+                  "responseData": {
+                    "type": "string",
+                    "description": "Response Data"
+                  }
+                },
+                "additionalProperties": false,
+                "default": {},
+                "description": "Options"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false,
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          },
+          "fields": [
+            {
+              "name": "path",
+              "displayName": "Path",
+              "type": "string",
+              "default": "",
+              "required": true,
+              "description": "The path to listen on (e.g. \"my-hook\")"
+            },
+            {
+              "name": "method",
+              "displayName": "HTTP Method",
+              "type": "options",
+              "default": "POST",
+              "required": true,
+              "options": [
+                {
+                  "name": "GET",
+                  "value": "GET"
+                },
+                {
+                  "name": "POST",
+                  "value": "POST"
+                },
+                {
+                  "name": "PUT",
+                  "value": "PUT"
+                },
+                {
+                  "name": "DELETE",
+                  "value": "DELETE"
+                },
+                {
+                  "name": "PATCH",
+                  "value": "PATCH"
+                },
+                {
+                  "name": "HEAD",
+                  "value": "HEAD"
+                }
+              ],
+              "description": "HTTP Method to listen for"
+            },
+            {
+              "name": "responseMode",
+              "displayName": "Respond",
+              "type": "options",
+              "default": "lastNode",
+              "required": true,
+              "options": [
+                {
+                  "name": "Immediately",
+                  "value": "onReceived"
+                },
+                {
+                  "name": "When Last Node Finishes",
+                  "value": "lastNode"
+                },
+                {
+                  "name": "Using 'Respond to Webhook' Node",
+                  "value": "respondWithNode"
+                },
+                {
+                  "name": "Streaming",
+                  "value": "streaming"
+                }
+              ],
+              "description": "When to respond to the webhook request"
+            },
+            {
+              "name": "authentication",
+              "displayName": "Authentication",
+              "type": "options",
+              "default": "none",
+              "options": [
+                {
+                  "name": "Basic Auth",
+                  "value": "basicAuth"
+                },
+                {
+                  "name": "Header Auth",
+                  "value": "headerAuth"
+                },
+                {
+                  "name": "JWT Auth",
+                  "value": "jwtAuth"
+                },
+                {
+                  "name": "None",
+                  "value": "none"
+                }
+              ],
+              "description": "The type of authentication to use for incoming webhook requests"
+            },
+            {
+              "name": "sessionSource",
+              "displayName": "Session Source",
+              "type": "options",
+              "default": "none",
+              "options": [
+                {
+                  "name": "None (legacy, no session)",
+                  "value": "none"
+                },
+                {
+                  "name": "Auto (platform issues a session id)",
+                  "value": "auto"
+                },
+                {
+                  "name": "From Header",
+                  "value": "header"
+                },
+                {
+                  "name": "From Cookie",
+                  "value": "cookie"
+                },
+                {
+                  "name": "From Body Field",
+                  "value": "body"
+                }
+              ],
+              "description": "How the platform identifies the caller for per-user session continuity. Required when memory or loops should partition by caller."
+            },
+            {
+              "name": "sessionSourceName",
+              "displayName": "Session Source Name",
+              "type": "string",
+              "default": "",
+              "placeholder": "e.g. X-Caller-Id (header), userId (body field), session_id (cookie)",
+              "description": "Header name, body field path, or cookie name used as the caller id.",
+              "displayOptions": {
+                "show": {
+                  "sessionSource": [
+                    "header",
+                    "cookie",
+                    "body"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "basicAuthUser",
+              "displayName": "User",
+              "type": "string",
+              "default": "",
+              "required": true,
+              "description": "The username for Basic Authentication",
+              "displayOptions": {
+                "show": {
+                  "authentication": [
+                    "basicAuth"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "basicAuthPassword",
+              "displayName": "Password",
+              "type": "string",
+              "default": "",
+              "required": true,
+              "typeOptions": {
+                "password": true
+              },
+              "description": "The password for Basic Authentication",
+              "displayOptions": {
+                "show": {
+                  "authentication": [
+                    "basicAuth"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "headerAuthName",
+              "displayName": "Name",
+              "type": "string",
+              "default": "",
+              "required": true,
+              "description": "The header name to check for authentication",
+              "displayOptions": {
+                "show": {
+                  "authentication": [
+                    "headerAuth"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "headerAuthValue",
+              "displayName": "Value",
+              "type": "string",
+              "default": "",
+              "required": true,
+              "typeOptions": {
+                "password": true
+              },
+              "description": "The expected header value for authentication",
+              "displayOptions": {
+                "show": {
+                  "authentication": [
+                    "headerAuth"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "jwtSecret",
+              "displayName": "Secret",
+              "type": "string",
+              "default": "",
+              "required": true,
+              "typeOptions": {
+                "password": true
+              },
+              "description": "The secret key used to verify the JWT token",
+              "displayOptions": {
+                "show": {
+                  "authentication": [
+                    "jwtAuth"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "jwtAlgorithm",
+              "displayName": "Algorithm",
+              "type": "options",
+              "default": "HS256",
+              "options": [
+                {
+                  "name": "HS256",
+                  "value": "HS256"
+                },
+                {
+                  "name": "HS384",
+                  "value": "HS384"
+                },
+                {
+                  "name": "HS512",
+                  "value": "HS512"
+                }
+              ],
+              "description": "The algorithm used to sign the JWT token",
+              "displayOptions": {
+                "show": {
+                  "authentication": [
+                    "jwtAuth"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "sessionClaim",
+              "displayName": "Session Claim",
+              "type": "string",
+              "default": "sub",
+              "description": "The claim in the JWT payload that identifies the user (e.g. sub, email, userId). Leave blank to skip session tracking.",
+              "displayOptions": {
+                "show": {
+                  "authentication": [
+                    "jwtAuth"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "requireRoleCheck",
+              "displayName": "Require Role Check (RBAC)",
+              "type": "boolean",
+              "default": false,
+              "description": "If enabled, the incoming JWT must contain an authorized role claim to execute the workflow.",
+              "displayOptions": {
+                "show": {
+                  "authentication": [
+                    "jwtAuth"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "roleClaimKey",
+              "displayName": "Role Claim Key",
+              "type": "string",
+              "default": "role",
+              "description": "The field name inside the JWT payload that contains the user's role (e.g., \"role\", \"groups\").",
+              "displayOptions": {
+                "show": {
+                  "authentication": [
+                    "jwtAuth"
+                  ],
+                  "requireRoleCheck": [
+                    true
+                  ]
+                }
+              }
+            },
+            {
+              "name": "allowedRoles",
+              "displayName": "Allowed Roles",
+              "type": "string",
+              "default": "admin, staff",
+              "description": "A comma-separated list of roles that are allowed to trigger this workflow. If empty, all roles pass.",
+              "displayOptions": {
+                "show": {
+                  "authentication": [
+                    "jwtAuth"
+                  ],
+                  "requireRoleCheck": [
+                    true
+                  ]
+                }
+              }
+            },
+            {
+              "name": "options",
+              "displayName": "Options",
+              "type": "collection",
+              "default": {},
+              "placeholder": "Add option",
+              "fields": [
+                {
+                  "name": "allowedOrigins",
+                  "displayName": "Allowed Origins (CORS)",
+                  "type": "string",
+                  "default": "*",
+                  "placeholder": "*",
+                  "description": "Comma-separated list of allowed origins for CORS. Use * to allow all origins."
+                },
+                {
+                  "name": "binaryDataFieldName",
+                  "displayName": "Field Name for Binary Data",
+                  "type": "string",
+                  "default": "data",
+                  "placeholder": "data",
+                  "description": "The name of the field in the request that contains binary data (for file uploads)."
+                },
+                {
+                  "name": "ignoreBots",
+                  "displayName": "Ignore Bots",
+                  "type": "boolean",
+                  "default": false,
+                  "description": "If enabled, requests from known bots (crawlers, spiders) will be ignored."
+                },
+                {
+                  "name": "ipAllowlist",
+                  "displayName": "IP(s) Allowlist",
+                  "type": "string",
+                  "default": "",
+                  "placeholder": "e.g. 127.0.0.1, 192.168.1.0/24",
+                  "description": "Comma-separated list of IPs or CIDR ranges. Only these IPs can trigger the webhook."
+                },
+                {
+                  "name": "noResponseBody",
+                  "displayName": "No Response Body",
+                  "type": "boolean",
+                  "default": false,
+                  "description": "If enabled, the webhook will respond with an empty body (only status code)."
+                },
+                {
+                  "name": "rawBody",
+                  "displayName": "Raw Body",
+                  "type": "boolean",
+                  "default": false,
+                  "description": "If enabled, the raw request body will be passed as-is without parsing."
+                },
+                {
+                  "name": "responseData",
+                  "displayName": "Response Data",
+                  "type": "string",
+                  "default": "",
+                  "placeholder": "Response body content",
+                  "description": "Custom response data to return when the webhook is triggered (JSON or text)."
+                }
+              ]
+            }
+          ]
+        },
+        "isTrigger": true,
+        "isFormWait": false,
+        "executionId": "6a7407636066767e70fba490",
+        "isTimerWait": false,
+        "isWebhookWait": false,
+        "connectedHandles": [],
+        "isPrimaryTrigger": true,
+        "executionStatus": "success",
+        "lastTestOutput": {
+          "items": [
+            {
+              "json": {
+                "body": {
+                  "message": "hi",
+                  "context": {
+                    "requirements": {
+                      "mode": "manual",
+                      "circuitType": "charger",
+                      "watts": 0,
+                      "ports": 1,
+                      "protocols": "",
+                      "budget": null,
+                      "notes": "",
+                      "deviceCategory": "phone",
+                      "connectorType": "type_a",
+                      "phoneModel": null
+                    },
+                    "recommendation": {
+                      "type": "charger",
+                      "tiers": {
+                        "budget": {
+                          "title": "Budget 5V/1A Primary-Side Regulated USB-A Charger",
+                          "quality_note": "Basic efficiency (~75%) with standard thermal dissipation; suitable for simple overnight charging.",
+                          "components": [
+                            {
+                              "name": "LNK623PG Power Integrations Flyback Controller",
+                              "price": 0.45
+                            },
+                            {
+                              "name": "EE13 Core 5W Switching Transformer",
+                              "price": 0.8
+                            },
+                            {
+                              "name": "MB6S 0.8A 600V Bridge Rectifier",
+                              "price": 0.15
+                            },
+                            {
+                              "name": "4.7uF 400V Electrolytic Capacitors & Fuse Resistor",
+                              "price": 0.3
+                            },
+                            {
+                              "name": "SB240 Schottky Rectifier & 470uF Output Cap",
+                              "price": 0.35
+                            },
+                            {
+                              "name": "Standard USB-A Female Connector & FR4 PCB",
+                              "price": 0.45
+                            }
+                          ],
+                          "price_band": "≈ $2.50 (AI estimate)",
+                          "warranty": "Standard 1-year DIY reliability expectation under normal ambient conditions.",
+                          "reference": null
+                        },
+                        "medium": {
+                          "title": "Balanced 18W Quick Charge 3.0 USB-A Smart Charger",
+                          "quality_note": "Good efficiency (~85-88%) with active output protection and stable voltage regulation under high loads.",
+                          "components": [
+                            {
+                              "name": "InnoSwitch3-CP INN3265C Off-Line Switcher IC",
+                              "price": 1.35
+                            },
+                            {
+                              "name": "EE19 High-Frequency Transformer (18W)",
+                              "price": 1.8
+                            },
+                            {
+                              "name": "ABS10 Bridge Rectifier & Pi-Filter EMI Components",
+                              "price": 0.65
+                            },
+                            {
+                              "name": "Primary Input Capacitors (2x 22uF 400V)",
+                              "price": 0.7
+                            },
+                            {
+                              "name": "AO4264 60V Synchronous Rectifier MOSFET",
+                              "price": 0.4
+                            },
+                            {
+                              "name": "IP2161 Multi-Protocol Fast Charge Control IC",
+                              "price": 0.45
+                            },
+                            {
+                              "name": "Solid Aluminum Capacitors & Output Filter",
+                              "price": 0.85
+                            },
+                            {
+                              "name": "Heavy-Duty USB-A Female Connector & 2-Layer PCB",
+                              "price": 0.8
+                            }
+                          ],
+                          "price_band": "≈ $7.00 (AI estimate)",
+                          "warranty": "2-year estimated operational lifespan with built-in overvoltage and overcurrent safeguards.",
+                          "reference": null
+                        },
+                        "premium": {
+                          "title": "Premium 24W GaN-Based High-Efficiency USB-A Charger",
+                          "quality_note": "Premium efficiency (>92%) with minimal heat output, high thermal headroom, and long-term component durability.",
+                          "components": [
+                            {
+                              "name": "NCP1342 High-Frequency QR Flyback Controller",
+                              "price": 1.1
+                            },
+                            {
+                              "name": "Navitas NV6113 GaNFast Power IC",
+                              "price": 2.8
+                            },
+                            {
+                              "name": "EFD15 Low-Profile Planar Transformer",
+                              "price": 3.2
+                            },
+                            {
+                              "name": "Secondary SR Controller & FDMS86101 MOSFET",
+                              "price": 1.15
+                            },
+                            {
+                              "name": "SW1608 Advanced Protocol IC (QC3.0/SCP/FCP/AFC)",
+                              "price": 0.95
+                            },
+                            {
+                              "name": "High-Voltage Polymer & Solid Polymer Output Capacitors",
+                              "price": 1.4
+                            },
+                            {
+                              "name": "Gold-Plated High-Current USB-A Connector",
+                              "price": 0.6
+                            },
+                            {
+                              "name": "4-Layer Thermal-Optimized PCB & Copper Shielding",
+                              "price": 1.8
+                            }
+                          ],
+                          "price_band": "≈ $13.00 (AI estimate)",
+                          "warranty": "3-year high-reliability design life with comprehensive fault protection and low thermal aging.",
+                          "reference": null
+                        }
+                      }
+                    }
+                  }
+                },
+                "query": {},
+                "headers": {
+                  "x-forwarded-for": "103.196.28.74",
+                  "x-forwarded-proto": "https",
+                  "x-forwarded-port": "443",
+                  "host": "api.agents.snsihub.ai",
+                  "x-amzn-trace-id": "Root=1-6a740763-340a055c6407ea0160972bf5",
+                  "content-length": "2822",
+                  "sec-ch-ua-platform": "\"Windows\"",
+                  "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+                  "sec-ch-ua": "\"Not=A?Brand\";v=\"99\", \"Google Chrome\";v=\"151\", \"Chromium\";v=\"151\"",
+                  "content-type": "application/json",
+                  "sec-ch-ua-mobile": "?0",
+                  "accept": "*/*",
+                  "origin": "http://localhost:8000",
+                  "sec-fetch-site": "cross-site",
+                  "sec-fetch-mode": "cors",
+                  "sec-fetch-dest": "empty",
+                  "referer": "http://localhost:8000/",
+                  "accept-encoding": "gzip, deflate, br, zstd",
+                  "accept-language": "en-GB,en-US;q=0.9,en;q=0.8",
+                  "priority": "u=1, i"
+                },
+                "params": {},
+                "file": null
+              }
+            }
+          ],
+          "usage": {
+            "category": "INTEGRATION",
+            "metrics": {
+              "durationMs": 0,
+              "apiCalls": 1,
+              "payloadSizeBytes": 3671
+            },
+            "cost": 2
+          }
+        }
+      },
+      "type": "webhook",
+      "width": 220,
+      "height": 99,
+      "dragging": false,
+      "position": {
+        "x": 88.53558903043088,
+        "y": 299.2206442971846
+      },
+      "selected": false,
+      "positionAbsolute": {
+        "x": 88.53558903043088,
+        "y": 299.2206442971846
+      }
+    },
+    {
+      "id": "nvidia-1785816509984",
+      "data": {
+        "label": "Chat Text",
+        "inputs": {
+          "model": "meta/llama-3.1-8b-instruct",
+          "prompt": " You are an electronics design assistant.\r\n\r\nAnalyze the user's requirement and recommend a useful electronic component, circuit, or design improvement.\r\n\r\nExplain:\r\n1. What you recommend.\r\n2. Why it is useful.\r\n3. How it improves the user's design.\r\n\r\nKeep the answer simple and practical.\n\nIMPORTANT OUTPUT FORMAT:\r\n\r\nReturn only plain text.\r\n\r\nDo not use Markdown formatting.\r\nDo not use asterisks (* or **).\r\nDo not use Markdown headings (#).\r\nDo not use backticks.\r\nDo not output escaped newline characters such as \\n.\r\nUse normal line breaks between sections.\r\nKeep the response concise and readable.\r\n\r\nUser requirement:\r\n{{$node[\"webhook-1785816234874\"].json[\"body\"][\"message\"]}}",
+          "options": {},
+          "resource": "Text",
+          "simplify": true,
+          "operation": "Chat",
+          "credentialId": "1026270a-8780-452f-a60c-40da71e410d4",
+          "outputContentAsJson": false
+        },
+        "toolId": "nvidia",
+        "toolData": {
+          "id": "nvidia",
+          "displayName": "NVIDIA",
+          "type": "chat model",
+          "category": "AI / LLM",
+          "provider": "LLM Models",
+          "operation": "execute",
+          "icon": "tools/nvidia.svg",
+          "description": "Chat with NVIDIA-hosted models using NIM OpenAI-compatible APIs.",
+          "inputSchemaJSON": {
+            "type": "object",
+            "properties": {
+              "resource": {
+                "type": "string",
+                "enum": [
+                  "Text"
+                ],
+                "default": "Text"
+              },
+              "operation": {
+                "type": "string",
+                "enum": [
+                  "Chat"
+                ],
+                "default": "Chat"
+              },
+              "model": {
+                "type": "string",
+                "default": "qwen/qwen3-coder-480b-a35b-instruct"
+              },
+              "prompt": {
+                "type": "string"
+              },
+              "messages": {
+                "type": "object",
+                "properties": {
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "prompt": {
+                          "type": "string"
+                        },
+                        "role": {
+                          "type": "string",
+                          "enum": [
+                            "user",
+                            "model"
+                          ],
+                          "default": "user"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "additionalProperties": false
+              },
+              "simplify": {
+                "type": "boolean",
+                "default": true
+              },
+              "outputContentAsJson": {
+                "type": "boolean",
+                "default": false
+              },
+              "options": {
+                "type": "object",
+                "additionalProperties": {}
+              },
+              "credentialId": {
+                "type": "string"
+              },
+              "credentials": {}
+            },
+            "additionalProperties": false,
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          },
+          "fields": [
+            {
+              "displayName": "Resource",
+              "name": "resource",
+              "type": "options",
+              "noDataExpression": true,
+              "options": [
+                {
+                  "name": "Text",
+                  "value": "Text"
+                }
+              ],
+              "default": "Text"
+            },
+            {
+              "displayName": "Operation",
+              "name": "operation",
+              "type": "options",
+              "noDataExpression": true,
+              "displayOptions": {
+                "show": {
+                  "resource": [
+                    "Text"
+                  ]
+                }
+              },
+              "options": [
+                {
+                  "name": "Chat",
+                  "value": "Chat"
+                }
+              ],
+              "default": "Chat"
+            },
+            {
+              "displayName": "Model",
+              "name": "model",
+              "type": "options",
+              "fetchEndpoint": "/api/tools/nvidia/list-models",
+              "dependsOn": [
+                "credentials"
+              ],
+              "labelKey": "name",
+              "valueKey": "id",
+              "default": "qwen/qwen3-coder-480b-a35b-instruct",
+              "description": "Select the NVIDIA model to use."
+            },
+            {
+              "displayName": "Prompt (User Message)",
+              "name": "prompt",
+              "type": "string",
+              "format": "text",
+              "typeOptions": {
+                "rows": 4
+              },
+              "default": "",
+              "placeholder": "e.g. What can you do?",
+              "displayOptions": {
+                "show": {
+                  "resource": [
+                    "Text"
+                  ],
+                  "operation": [
+                    "Chat"
+                  ]
+                }
+              }
+            },
+            {
+              "displayName": "Simplify Output",
+              "name": "simplify",
+              "type": "boolean",
+              "default": true,
+              "displayOptions": {
+                "show": {
+                  "resource": [
+                    "Text"
+                  ]
+                }
+              }
+            },
+            {
+              "displayName": "Output Content as JSON",
+              "name": "outputContentAsJson",
+              "type": "boolean",
+              "default": false,
+              "displayOptions": {
+                "show": {
+                  "resource": [
+                    "Text"
+                  ],
+                  "operation": [
+                    "Chat"
+                  ]
+                }
+              }
+            },
+            {
+              "displayName": "Options",
+              "name": "options",
+              "type": "collection",
+              "displayOptions": {
+                "show": {
+                  "/operation": [
+                    "Chat"
+                  ]
+                }
+              },
+              "placeholder": "Add Option",
+              "default": {},
+              "fields": [
+                {
+                  "name": "systemMessage",
+                  "displayName": "System Message",
+                  "type": "string",
+                  "format": "text",
+                  "default": "",
+                  "typeOptions": {
+                    "rows": 3
+                  },
+                  "displayOptions": {
+                    "show": {
+                      "/operation": [
+                        "Chat"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "name": "maxTokens",
+                  "displayName": "Maximum Number of Tokens",
+                  "type": "number",
+                  "default": 1024,
+                  "displayOptions": {
+                    "show": {
+                      "/operation": [
+                        "Chat"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "name": "temperature",
+                  "displayName": "Output Randomness (Temperature)",
+                  "type": "number",
+                  "default": 0.7,
+                  "displayOptions": {
+                    "show": {
+                      "/operation": [
+                        "Chat"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "name": "topP",
+                  "displayName": "Output Randomness (Top P)",
+                  "type": "number",
+                  "default": 0.95,
+                  "displayOptions": {
+                    "show": {
+                      "/operation": [
+                        "Chat"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "initialData": {
+            "resource": "Text",
+            "operation": "Chat",
+            "model": "qwen/qwen3-coder-480b-a35b-instruct",
+            "prompt": "",
+            "simplify": true,
+            "outputContentAsJson": false,
+            "credentialId": "",
+            "options": {}
+          }
+        },
+        "isTrigger": false,
+        "isFormWait": false,
+        "executionId": "6a7407636066767e70fba490",
+        "isTimerWait": false,
+        "isWebhookWait": false,
+        "connectedHandles": [],
+        "isPrimaryTrigger": false,
+        "executionStatus": "success",
+        "lastTestOutput": {
+          "items": [
+            {
+              "json": {
+                "content": {
+                  "parts": [
+                    {
+                      "text": "I need more information about the user's requirement to provide a specific recommendation. \n\nCan you please provide more details about the electronic project you are working on, such as:\n\n- What type of device are you designing (e.g., LED circuit, audio amplifier, motor control)?\n- What is the intended application of the device?\n- Are there any specific problems or challenges you are trying to overcome?\n\nOnce I have more information, I can provide a more tailored recommendation."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "finishReason": "stop",
+                "index": 0
+              },
+              "pairedItem": 0
+            }
+          ]
+        }
+      },
+      "type": "action",
+      "width": 220,
+      "height": 93,
+      "dragging": false,
+      "position": {
+        "x": 343.19368091357774,
+        "y": 303.5599504386781
+      },
+      "selected": false,
+      "positionAbsolute": {
+        "x": 343.19368091357774,
+        "y": 303.5599504386781
+      }
+    },
+    {
+      "id": "respondToWebhook-1785816778173",
+      "data": {
+        "label": "Webhook Response",
+        "inputs": {
+          "respondWith": "Text",
+          "responseBody": "{{$node[\"nvidia-1785816509984\"].json[\"content\"][\"parts\"][0][\"text\"]}}",
+          "inputFieldName": "data"
+        },
+        "toolId": "respondToWebhook",
+        "toolData": {
+          "id": "respondToWebhook",
+          "displayName": "Webhook Response",
+          "category": "Input /  Output",
+          "icon": "reply",
+          "description": "Send response to webhook",
+          "inputSchemaJSON": {
+            "type": "object",
+            "properties": {
+              "respondWith": {
+                "type": "string",
+                "enum": [
+                  "All Incoming Items",
+                  "First Incoming Item",
+                  "JSON",
+                  "Binary File",
+                  "JWT Token",
+                  "Text",
+                  "Redirect",
+                  "No Data"
+                ],
+                "default": "All Incoming Items",
+                "description": "What to respond with."
+              },
+              "responseBody": {
+                "type": "string",
+                "description": "The body of the response (can be an expression)"
+              },
+              "credentialId": {
+                "type": "string",
+                "description": "JWT credential ID"
+              },
+              "payload": {
+                "type": "string",
+                "description": "JWT Token Payload (JSON string or expression)"
+              },
+              "redirectUrl": {
+                "type": "string",
+                "description": "Redirect URL"
+              },
+              "inputFieldName": {
+                "type": "string",
+                "default": "data",
+                "description": "Input Field Name containing the binary file"
+              },
+              "responseCode": {
+                "type": "number",
+                "description": "HTTP Response Code"
+              },
+              "putResponseInField": {
+                "type": "string",
+                "description": "If set, put the response into this field instead of the default output"
+              },
+              "enableStreaming": {
+                "type": "boolean",
+                "description": "Stream the response back to the caller when supported"
+              },
+              "options": {
+                "type": "object",
+                "properties": {
+                  "headers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "value": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false,
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        },
+        "isTrigger": false,
+        "isFormWait": false,
+        "executionId": "6a7407636066767e70fba490",
+        "isTimerWait": false,
+        "isWebhookWait": false,
+        "connectedHandles": [],
+        "isPrimaryTrigger": false,
+        "executionStatus": "success",
+        "lastTestOutput": {
+          "items": [
+            {
+              "json": {
+                "_respondWith": "Text",
+                "_responseCode": 200,
+                "_responseData": "I need more information about the user's requirement to provide a specific recommendation. \n\nCan you please provide more details about the electronic project you are working on, such as:\n\n- What type of device are you designing (e.g., LED circuit, audio amplifier, motor control)?\n- What is the intended application of the device?\n- Are there any specific problems or challenges you are trying to overcome?\n\nOnce I have more information, I can provide a more tailored recommendation.",
+                "items": [
+                  {
+                    "json": "I need more information about the user's requirement to provide a specific recommendation. \n\nCan you please provide more details about the electronic project you are working on, such as:\n\n- What type of device are you designing (e.g., LED circuit, audio amplifier, motor control)?\n- What is the intended application of the device?\n- Are there any specific problems or challenges you are trying to overcome?\n\nOnce I have more information, I can provide a more tailored recommendation."
+                  }
+                ]
+              },
+              "pairedItem": 0
+            }
+          ]
+        }
+      },
+      "type": "action",
+      "width": 220,
+      "height": 93,
+      "dragging": false,
+      "position": {
+        "x": 601.220272569389,
+        "y": 297.7398017547125
+      },
+      "selected": false,
+      "positionAbsolute": {
+        "x": 601.220272569389,
+        "y": 297.7398017547125
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "reactflow__edge-webhook-1785816234874-nvidia-1785816509984",
+      "data": {},
+      "type": "custom",
+      "source": "webhook-1785816234874",
+      "target": "nvidia-1785816509984"
+    },
+    {
+      "id": "reactflow__edge-nvidia-1785816509984-respondToWebhook-1785816778173",
+      "data": {},
+      "type": "custom",
+      "source": "nvidia-1785816509984",
+      "target": "respondToWebhook-1785816778173"
+    }
+  ]
+}
